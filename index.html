@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My GF 💚</title>
+    <style>
+        :root { --bg: #F7F8F6; --sage: #A3B19B; --dark: #4E594A; --text: #2F352E; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background: var(--bg); color: var(--text); padding: 20px; min-height: 100vh; }
+        .card { background: white; padding: 26px; border-radius: 24px; box-shadow: 0 10px 30px rgba(78, 89, 74, 0.04); margin-bottom: 16px; border: 1px solid rgba(163,177,155,0.15); }
+        h1, h2, h3 { color: var(--dark); font-weight: 700; margin-bottom: 6px; }
+        p { color: #707A6E; font-size: 0.95rem; line-height: 1.5; }
+        .primary-btn { background: var(--sage); color: white; border: none; padding: 16px; border-radius: 16px; font-weight: bold; width: 100%; font-size: 1rem; cursor: pointer; margin-top: 15px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+        .action-card { background: white; border-radius: 20px; padding: 18px; text-align: center; cursor: pointer; border: 1px solid rgba(163,177,155,0.2); }
+        .action-icon { font-size: 1.8rem; display: block; margin-bottom: 4px; }
+        .menu-list { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        .menu-item { background: #FDFDFD; border: 1px solid rgba(163,177,155,0.25); padding: 16px; border-radius: 16px; text-align: left; font-weight: 600; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; }
+        .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); z-index: 100; padding: 40px 24px; display: none; flex-direction: column; overflow-y: auto; }
+        .overlay-content { line-height: 1.8; font-size: 1.05rem; background: white; padding: 24px; border-radius: 20px; border: 1px solid rgba(163,177,155,0.1); white-space: pre-wrap; margin-top: 15px; }
+        .immersive-view { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(78, 89, 74, 0.96); z-index: 200; display: none; justify-content: center; align-items: center; flex-direction: column; color: white; text-align: center; padding: 30px; backdrop-filter: blur(8px); }
+        .giant-emoji { font-size: 5rem; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <!-- PASTE NEXT BLOCK DIRECTLY BELOW THIS LINE -->
+
+</body>
+</html>
+    <!-- HOME CARD -->
+    <div class="card">
+        <h1>Hello, gf. 💚</h1>
+        <p>I hope today is being incredibly kind to my favorite girl's mind.</p>
+        <div style="margin-top: 20px; padding: 14px; background: #F9FAF8; border-radius: 12px; border-left: 3px solid var(--sage);">
+            <h4 style="font-style: italic; color: var(--dark); font-weight: 600;">"You don't have to earn your worth."</h4>
+        </div>
+        <button class="primary-btn" onclick="popReminder()">A reminder for my gf 🥺</button>
+    </div>
+
+    <!-- HUG & KISS ACTIONS -->
+    <div class="grid-2">
+        <div class="action-card" onclick="triggerAction('hug')">
+            <span class="action-icon">🤗</span>
+            <h3 style="font-size: 1rem; color: var(--dark);">Hug Me</h3>
+        </div>
+        <div class="action-card" onclick="triggerAction('kiss')">
+            <span class="action-icon">💋</span>
+            <h3 style="font-size: 1rem; color: var(--dark);">Kiss Me</h3>
+        </div>
+    </div>
+
+    <!-- REASONS WHY CARD -->
+    <div class="card" onclick="nextReason()" style="cursor: pointer; background: linear-gradient(180deg, #ffffff 0%, #F5F6F3 100%); text-align: center;">
+        <span style="font-size: 0.75rem; font-weight: bold; color: #929D8E; text-transform: uppercase; letter-spacing: 1px;" id="reason-num">Reason #1</span>
+        <h3 id="reason-text" style="font-size: 1.1rem; font-weight: 600; margin-top: 6px; color: var(--text);">I love how safe silence feels with you.</h3>
+        <p style="font-size: 0.7rem; margin-top: 12px; color: var(--sage);">✦ Tap card for another reason ✦</p>
+    </div>
+
+    <!-- SAFE HARBOR GRID -->
+    <div class="card">
+        <h2>Safe Harbor ⚓</h2>
+        <p style="margin-bottom: 15px;">Tap what your heart is feeling right now, my love...</p>
+        <div class="menu-list">
+            <div class="menu-item" onclick="openLetter('overwhelmed')">I'm overwhelmed. <span>→</span></div>
+            <div class="menu-item" onclick="openLetter('failed')">I failed today. <span>→</span></div>
+            <div class="menu-item" onclick="openLetter('miss')">I miss you. <span>→</span></div>
+        </div>
+    </div>
+
+    <!-- POP-UP LETTER OVERLAY -->
+    <div id="letter-overlay" class="overlay">
+        <div style="font-size: 1.3rem; color: var(--dark); font-weight: 800; margin-bottom: 20px; text-align: center;" id="overlay-title">Safe Harbor</div>
+        <div class="overlay-content" id="letter-body"></div>
+        <button class="primary-btn" style="background: transparent; color: var(--dark); border: 2px solid var(--sage); box-shadow: none; margin-top: 20px;" onclick="closeLetter()">← Return to Home</button>
+    </div>
+
+    <!-- IMMERSIVE ACTION OVERLAY -->
+    <div id="immersive-view" class="immersive-view" onclick="closeImmersive()">
+        <div class="giant-emoji" id="view-emoji">🤗</div>
+        <h2 id="view-title" style="color: white; font-size: 1.6rem; margin-bottom: 8px;">Holding you tight...</h2>
+        <p id="view-msg" style="color: #E6ECE3; max-width: 280px; margin: 0 auto;"></p>
+        <span style="font-size: 0.75rem; margin-top: 40px; opacity: 0.5; letter-spacing: 0.5px;">(Tap anywhere to close)</span>
+    </div>
+
+    <!-- PASTE THE LOGIC SCRIPT DIRECTLY BELOW THIS LINE -->
+    <script>
+        // --- RANDOM ALERTS ---
+        function popReminder() {
+            const msgs = [
+                "You are completely enough, my gf.", 
+                "I am always incredibly proud of you, love.", 
+                "Take a deep breath, you can absolutely handle this. 💚", 
+                "Angel is right here by your side, holding your hand."
+            ];
+            alert("A little note from Angel: \n\n\"" + msgs[Math.floor(Math.random() * msgs.length)] + "\"");
+        }
+
+        // --- REASONS LIST ---
+        const loveReasons = [
+            "I love how safe silence feels with you.",
+            "I love the way your eyes smile before your lips do.",
+            "I love how incredibly kind and pure your heart is to everyone.",
+            "I love watching you talk passionately about things you enjoy doing.",
+            "I love the way you hold my hand tightly when crossing the street.",
+            "I love that you are both my safe home and my biggest adventure."
+        ];
+        let reasonIdx = 0;
+        function nextReason() {
+            reasonIdx = (reasonIdx + 1) % loveReasons.length;
+            document.getElementById('reason-num').innerText = "Reason #" + (reasonIdx + 1);
+            document.getElementById('reason-text').innerText = loveReasons[reasonIdx];
+        }
+
+        // --- SAFE HARBOR LETTERS ---
+        const letters = {
+            'overwhelmed': "Hi my gf,\n\nWhen your heart starts racing and your mind feels too loud with everything you have to think about, I want you to pause for just one minute.\n\nYou don't have to fix or finish everything right this second. Let's break down our problems together. Take a deep breath. Just one step at a time, one line of code at a time. I'm right here with you, okay?",
+            'failed': "My love,\n\nMaking a mistake or not reaching your goals today does not lessen your worth as a person or as a student.\n\nI love you not because you are perfect, but because you are my gf—brave, hardworking, and deeply kind. You are completely safe to make mistakes next to me. Tomorrow, we will try again together.",
+            'miss': "Aww, my love,\n\nI miss you so much already. Just think that every passing second brings us one step closer to the next time we get to see and hug each other.\n\nUntil we are together again, I'm wrapping you in my love through this app. Just send me a message, and I'll be right there to answer you."
+        };
+
+        function openLetter(key) {
+            const titles = { 'overwhelmed': 'For My Overwhelmed Girl ⚓', 'failed': 'When Things Go Wrong 💚', 'miss': 'A Message Across Distance 💋' };
+            document.getElementById('overlay-title').innerText = titles[key];
+            document.getElementById('letter-body').innerText = letters[key];
+            document.getElementById('letter-overlay').style.display = 'flex';
+        }
+        function closeLetter() { document.getElementById('letter-overlay').style.display = 'none'; }
+
+        // --- IMMERSIVE HUGS & KISSES ---
+        function triggerAction(type) {
+            if (navigator.vibrate) {
+                if (type === 'hug') navigator.vibrate([200, 100, 200, 100, 300]);
+                else navigator.vibrate([100, 50, 100]);
+            }
+            
+            const view = document.getElementById('immersive-view');
+            if (type === 'hug') {
+                document.getElementById('view-emoji').innerText = "🤗";
+                document.getElementById('view-title').innerText = "Holding you tight...";
+                document.getElementById('view-msg').innerText = "Close your eyes. Close your browser tabs. Pretend this screen's warmth is me giving you the biggest, longest hug.";
+            } else {
+                document.getElementById('view-emoji').innerText = "💋";
+                document.getElementById('view-title').innerText = "Kisses on your forehead...";
+                document.getElementById('view-msg').innerText = "Virtual kisses fully delivered! Feel better soon, my absolute favorite Girl. 💚";
+            }
+            view.style.display = 'flex';
+        }
+        function closeImmersive() { document.getElementById('immersive-view').style.display = 'none'; }
+    </script>
